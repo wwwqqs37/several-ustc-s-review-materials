@@ -1,0 +1,1113 @@
+\documentclass[UTF8,11pt,a4paper,openany]{ctexrep}
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{GuideBlue}{HTML}{185A9D}
+\definecolor{GuideLightBlue}{HTML}{EAF3FA}
+\definecolor{GuideGreen}{HTML}{287D5A}
+\definecolor{GuideLightGreen}{HTML}{EAF6F0}
+\definecolor{GuideOrange}{HTML}{B65C16}
+\definecolor{GuideLightOrange}{HTML}{FFF4E8}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=GuideBlue,
+  urlcolor=GuideBlue,
+  pdftitle={线性代数 B1 期末冲刺讲义（目标95+）},
+  pdfsubject={线性代数 B1 期末复习：知识精讲、必背结论、真题题型与大题模板},
+  pdfkeywords={线性代数, 行列式, 矩阵, 秩, 特征值, 二次型, 欧氏空间, 期末冲刺}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 线性代数 B1 期末冲刺讲义}
+\fancyhead[R]{\small 目标 95+}
+\fancyfoot[C]{\small 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\chapter}{\huge\bfseries\color{GuideBlue}}{第 \thechapter 章}{0.7em}{}
+\titleformat{\section}{\Large\bfseries\color{GuideBlue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .3ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .2ex}{0.5ex}
+
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.12}
+\allowdisplaybreaks
+
+\newtcolorbox{corebox}[1][冲刺速记]{
+  breakable,enhanced,colback=GuideLightGreen,colframe=GuideGreen,
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+  title={#1},coltitle=white,fonttitle=\bfseries
+}
+\newtcolorbox{tipbox}[1][学习提示]{
+  breakable,enhanced,colback=GuideLightBlue,colframe=GuideBlue,
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+  title={#1},coltitle=white,fonttitle=\bfseries
+}
+\newtcolorbox{trapbox}[1][易错警示]{
+  breakable,enhanced,colback=GuideLightOrange,colframe=GuideOrange,
+  boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+  title={#1},coltitle=white,fonttitle=\bfseries
+}
+\newtcolorbox{exbox}[1][例题]{
+  breakable,enhanced,colback=white,colframe=GuideBlue,
+  boxrule=0.5pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+  title={#1},coltitle=white,fonttitle=\bfseries
+}
+
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\srctag}[1]{\par\noindent{\footnotesize\color{GuideOrange}真题出处：#1}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\color{GuideBlue}\rule{0.82\textwidth}{2pt}\par}
+  \vspace{1.2cm}
+  {\Huge\bfseries 线性代数期末冲刺讲义\par}
+  \vspace{0.6cm}
+  {\LARGE\color{GuideBlue}目标 95+\par}
+  \vspace{0.8cm}
+  {\color{GuideBlue}\rule{0.82\textwidth}{2pt}\par}
+  \vspace{1.6cm}
+  {\large 知识精讲 $\cdot$ 必背结论 $\cdot$ 真题题型 $\cdot$ 大题模板 $\cdot$ 押题自测\par}
+  \vspace{0.4cm}
+  {\large 行列式 $\cdot$ 矩阵与秩 $\cdot$ 方程组 $\cdot$ 特征值 $\cdot$ 欧氏空间 $\cdot$ 二次型\par}
+  \vfill
+  {\large 综合整理《线性代数 B1 习题讲义合集版》与《线性代数 B1 历年真题及参考解答》\par}
+  \vspace{0.5cm}
+  {\large 2026 年 11 月\par}
+  \vspace{1.2cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\begin{tipbox}[如何使用本讲义]
+本讲义综合了两份材料的全部考点：《线性代数 B1 习题讲义合集版》（知识框架与必背定理）与《线性代数 B1 历年真题及参考解答》（20 套期中期末卷的题型规律）。建议按以下顺序使用：第一遍按第 2--9 章过知识，重点背每章的``冲刺速记''；第二遍主攻第 10--12 章的结论、陷阱与模板；考前一天完成第 13 章押题卷并复习附录 B 清单。
+\end{tipbox}
+
+\tableofcontents
+\clearpage
+
+\chapter{冲刺导览与考场策略}
+
+\section{期末卷型与题型分布}
+
+科大 B1 期末卷结构稳定：\textbf{填空 6 小题 + 判断 4 小题 + 解答大题 3--7 道}。对 2017--2025 共 10 套期末卷的统计如下。
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+大题主线 & 出现频率 \\
+\midrule
+正交变换化二次型标准形 + 二次曲面判型 & 9 / 10 套 \\
+实对称矩阵、正定性证明题 & 8 / 10 套 \\
+基变换求线性变换的矩阵（含抽象空间） & 6 / 10 套 \\
+欧氏空间 Schmidt 正交化 / 度量矩阵 / 最佳逼近 & 6 / 10 套 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}[高频小题考点（按出现频次）]
+\begin{enumerate}
+  \item 含参二次型正定性（顺序主子式判别）：至少 6 次；
+  \item $f(A)$ 的行列式等于特征值之积（$I\pm A$、$A+kI$ 型）：至少 6 次；
+  \item 相似求参数（用迹与特征值）：至少 5 次；
+  \item 坐标、过渡矩阵与基变换：至少 8 次；
+  \item 矩阵高次幂（秩 1 矩阵、约当块、归纳找规律）：5 次；
+  \item 度量矩阵、Schmidt 正交化与长度计算：至少 5 次。
+\end{enumerate}
+\end{tipbox}
+
+\section{考场答题纪律}
+
+原讲义作者的几点忠告，直接决定阅卷得分：
+\begin{itemize}
+  \item \textbf{填空题}可以放心使用课本与讲义中的任何结论；\textbf{解答题}中，``课本定理''可以直接引用，但\textbf{例题结论不能直接用}，题目要证明的结论更不能直接用，确需使用时要先花两行补一个证明；
+  \item \textbf{分块运算非常重要}，Sylvester 秩不等式等证明的套路就是``分块打洞''；
+  \item \textbf{低阶行列式与秩的计算必考}，Cramer 法则一般不用于数值计算，且只能用于系数矩阵为方阵的情形；
+  \item \textbf{二次曲面分类必背}（第 9 章）；实二次型的``相合''默认指实相合；
+  \item $\det(AB)=\det(BA)$ 仅对方阵成立；$\rank(AB)=\rank(BA)$ 一般不成立。
+\end{itemize}
+
+\chapter{行列式}
+
+\section{三种定义与基本性质}
+
+行列式可以从三个等价角度定义：
+\begin{itemize}
+  \item \textbf{递归定义}：按行（列）展开，$\det A=\sum_{k} a_{ki}A_{ki}$，其中 $A_{ki}=(-1)^{k+i}M_{ki}$ 为代数余子式；
+  \item \textbf{排列定义}：$\det A=\sum_{\sigma}(-1)^{\tau(\sigma)}a_{1\sigma(1)}\cdots a_{n\sigma(n)}$，$\tau(\sigma)$ 为逆序数；
+  \item \textbf{公理化定义}：多重线性、反对称性、规范性 $\det I=1$。
+\end{itemize}
+
+\begin{corebox}[行列式七大性质]
+\begin{enumerate}
+  \item 转置不变：$\det A^{\mathsf T}=\det A$；
+  \item 某行（列）提公因子 $k$；
+  \item 某行（列）可拆成两个行列式之和；
+  \item 两行（列）相同或成比例 $\Rightarrow \det A=0$；
+  \item 倍加不变：某行加另一行的 $k$ 倍，行列式不变；
+  \item 对换两行（列）变号；
+  \item $\det(AB)=\det A\,\det B$（$A,B$ 均为 $n$ 阶方阵）。
+\end{enumerate}
+\end{corebox}
+
+\begin{tipbox}[展开定理的两个高频用法]
+按第 $i$ 列展开：$\det A=\sum_k a_{ki}A_{ki}$；错行展开为零：$\sum_k a_{kj}A_{ki}=0\ (j\neq i)$。由此得两大套路：
+\begin{itemize}
+  \item \textbf{全 1 行（列）替换}：把某行全部换成 $1$，可求 $\sum_j A_{ij}$ 型和式；
+  \item \textbf{$\tr A^{*}$ 技巧}：$\tr A^{*}=\sum_i A_{ii}$ 恰为主对角线上代数余子式之和，常以填空题出现。
+\end{itemize}
+\srctag{2017-2018 期末卷填空：三阶阵 $\tr A^{*}=11$}
+\end{tipbox}
+
+\section{五类必考计算套路}
+
+\subsection{排列定义秒杀``零散非零元''型}
+
+\begin{exbox}[例 2.1]
+\[
+D=\begin{vmatrix}
+0&0&0&1&0\\
+0&0&3&0&0\\
+0&5&0&0&0\\
+9&0&0&0&0\\
+0&0&0&0&10
+\end{vmatrix}
+\]
+解：每行每列恰有一个非零元，非零元列号构成排列 $43215$，$\tau(43215)=6$ 为偶数，
+\[
+D=(+1)\cdot 1\cdot 3\cdot 5\cdot 9\cdot 10=1350.
+\]
+\end{exbox}
+
+\subsection{列差型与范德蒙德}
+
+\begin{exbox}[例 2.2]
+设 $a_{ij}=\max(i,j)$，求 $D_n=|a_{ij}|$。
+解：从右往左作列变换 $C_j-C_{j-1}$：对角线右上方全变为 $1$、其余非零元只留下主对角线，化成上三角阵，主对角元全为 $1$，故
+\[
+D_n=n!\ (\text{注意最后一列保持不变贡献 } n).
+\]
+\end{exbox}
+
+\begin{tipbox}
+标准范德蒙德行列式
+\[
+\begin{vmatrix}
+1&1&\cdots&1\\
+x_1&x_2&\cdots&x_n\\
+\vdots&\vdots&&\vdots\\
+x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}
+\end{vmatrix}=\prod_{1\le i<j\le n}(x_j-x_i),
+\]
+遇到幂次``行''与常数``行''位置调换时，先按行对换整理回标准形，再数符号。
+\end{tipbox}
+
+\subsection{三对角递推}
+
+三对角行列式 $D_n$（主对角 $a_i$、上带宽 $b_i$、下带宽 $c_i$）满足
+\[
+D_n=a_nD_{n-1}-b_nc_nD_{n-2},\qquad D_0=1,\ D_1=a_1 .
+\]
+先用前两项算出 $D_1,D_2,D_3$ 猜出通项再归纳，是标准写法。
+
+\subsection{爪形（箭形）行列式}
+
+形如第一行、第一列``满''，其余只有主对角元 $b_i$ 的爪形行列式：用第一列的倍数去消掉其余各列的``爪尖''，化为三角阵：
+\[
+\begin{vmatrix}
+a_0&1&\cdots&1\\
+c_1&b_1&&\\
+\vdots&&\ddots&\\
+c_n&&&b_n
+\end{vmatrix}
+=a_0\prod_{i=1}^n b_i-\sum_{i=1}^n c_i\prod_{j\ne i}b_j .
+\]
+
+\subsection{分块与 $\lambda I-AB$ 型}
+
+分块行列式（$A,B$ 为方阵）：
+\[
+\left|\begin{matrix}A&O\\ C&B\end{matrix}\right|=\det A\,\det B,\qquad
+\left|\begin{matrix}O&A\\ B&O\end{matrix}\right|=(-1)^{mn}\det A\,\det B .
+\]
+
+\begin{corebox}[关键恒等式（打洞法的产物）]
+设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵，则对任意 $\lambda$，
+\[
+\lambda^{n}\,\det(\lambda I_m-AB)=\lambda^{m}\,\det(\lambda I_n-BA).
+\]
+特例：$\det(I_m+AB)=\det(I_n+BA)$；$AB$ 与 $BA$ 的\textbf{非零}特征值完全相同。
+由此立刻得到秩 1 情形：$A=uv^{\mathsf T}$ 时
+\[
+\det(I+A)=1+v^{\mathsf T}u=1+\tr A,\qquad A^{k}=(v^{\mathsf T}u)^{k-1}A=\bigl(\tr A\bigr)^{k-1}A .
+\]
+\end{corebox}
+
+\section{伴随矩阵公式表}
+
+\begin{corebox}[伴随矩阵必背]
+\[
+A^{*}A=AA^{*}=\det(A)I,\qquad A^{-1}=\frac{1}{\det A}A^{*},
+\]
+\[
+(AB)^{*}=B^{*}A^{*},\qquad |A^{*}|=|A|^{n-1},\qquad (A^{*})^{*}=|A|^{n-2}A,
+\]
+\[
+\tr A^{*}=\sum_{i=1}^n A_{ii},\qquad A \text{ 可逆时 } A^{*}=\det(A)\,A^{-1}.
+\]
+\end{corebox}
+
+\begin{trapbox}
+$A$ 不可逆时 $A^{-1}=\frac{A^{*}}{\det A}$ 失效，此时只能用定义 $A^{*}A=\det(A)I$。另外 $\tr A^{*}\ne$ 一般不是 $\tr A$ 的简单变形，三阶时它是三个``主对角位置代数余子式''之和，需要老老实实算三个二阶行列式。
+\end{trapbox}
+
+\chapter{矩阵运算与逆矩阵}
+
+\section{运算规则与常见陷阱}
+
+\begin{itemize}
+  \item $(A+B)^2\neq A^2+2AB+B^2$，除非 $A,B$ 可交换；幂运算法则只在可交换时成立；
+  \item $\tr A=\sum_i a_{ii}=\sum_i \lambda_i$（特征值之和），$\tr A^{\mathsf T}=\tr A$，$\tr(A+B)=\tr A+\tr B$，$\tr(AB)=\tr(BA)$；
+  \item 实对称矩阵 $A^2=O\Rightarrow A=O$（对角元 $a_{ii}=\sum_k a_{ik}^2=0$）；但一般矩阵 $A^2=O$ 只能说明 $\rank A\le n/2$；
+  \item 严格对角占优（$|a_{ii}|>\sum_{j\ne i}|a_{ij}|$）的方阵必可逆：若 $Ax=0$ 取最大分量行做估计即矛盾。
+\end{itemize}
+
+\section{求逆矩阵的四种套路}
+
+\begin{enumerate}
+  \item \textbf{伴随矩阵}：$A^{-1}=\frac{1}{\det A}A^{*}$，仅适合低阶或含参数字母阵；
+  \item \textbf{初等行变换}：$[\,A\mid I\,]\to[\,I\mid A^{-1}\,]$，数值计算主力；
+  \item \textbf{多项式关系}：已知 $f(A)=O$ 时，移项凑出 $A\cdot g(A)=cI$；
+  \item \textbf{分块求逆}：
+  \[
+  \begin{pmatrix}O&A\\ B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\ A^{-1}&O\end{pmatrix},
+  \qquad (I-BA)^{-1}=I+B(I-AB)^{-1}A .
+  \]
+\end{enumerate}
+
+\begin{exbox}[例 3.1　多项式关系求逆]
+设 $A$ 满足 $I-2A-3A^2+4A^3+5A^4-6A^5=O$，求 $(I-A)^{-1}$。
+\par\textbf{解}：试凑 $(I-A)g(A)=cI$。直接展开
+\[
+(I-A)(6A^4+A^3-3A^2+2I)=-6A^5+5A^4+4A^3-3A^2-2A+2I .
+\]
+把条件式写成 $2I=2A+3A^2-4A^3-5A^4+6A^5$ 代入上式，恰好归零，故
+\[
+(I-A)^{-1}=6A^4+A^3-3A^2+2I .
+\]
+\end{exbox}
+
+\begin{exbox}[例 3.2　由 $A^3=2I$ 求逆]
+$(A+2I)(A^2-2A+4I)=A^3+8I=10I$，故
+\[
+(A+2I)^{-1}=\tfrac{1}{10}(A^2-2A+4I).
+\]
+套路：把目标矩阵 $A+kI$ 与已知幂关系做\textbf{多项式带余除法}，余式即逆的表达式。
+\end{exbox}
+
+\section{矩阵高次幂五大题型}
+
+\begin{corebox}[高次幂速查]
+\begin{enumerate}
+  \item \textbf{秩 1 型} $A=uv^{\mathsf T}$：$A^n=(v^{\mathsf T}u)^{n-1}A=(\tr A)^{n-1}A$；
+  \item \textbf{单位阵加扰动} $(I+B)^m$：用 $B^2=I$（或 $B^2=O$）做二项式展开，如 $B^2=I$ 时
+  $(I+B)^4=8I+8B$；
+  \item \textbf{初等阵型} $\begin{pmatrix}1&a\\0&1\end{pmatrix}^{n}=\begin{pmatrix}1&na\\0&1\end{pmatrix}$；
+  \item \textbf{归纳找规律}：算 $A^2,A^3$ 猜通项再归纳，如
+  $\begin{pmatrix}-1&1\\-4&3\end{pmatrix}^{n}=\begin{pmatrix}1-2n&n\\-4n&2n+1\end{pmatrix}$；
+  \item \textbf{相似 / 约当型}：$A=PJP^{-1}\Rightarrow A^n=PJ^{n}P^{-1}$，约当块
+  $J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$ 时 $J^n=\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}$。
+\end{enumerate}
+\end{corebox}
+
+\begin{tipbox}
+秩 1 型的真题考法：已知 $A=uv^{\mathsf T}$ 且 $A^3=196A$，则 $(v^{\mathsf T}u)^2=196$，故 $\tr A=\pm 14$。判断 $\tr A$ 的符号要看题目给的向量内积。
+\srctag{2019-2020 期末卷填空}
+\end{tipbox}
+
+\begin{trapbox}
+$A^2=O$ 不等于 $A=O$；$\rank(A^2)=0$ 只给出 $\rank A\le \frac n2$。含参数矩阵求逆时，先把参数代入检查 $\det A\neq 0$ 的条件范围。
+\end{trapbox}
+\chapter{矩阵的秩}
+
+\section{秩的三种刻画与基本公式}
+
+秩的三种等价定义：\textbf{（1）}相抵标准形：存在可逆 $P,Q$ 使 $PAQ=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$；\textbf{（2）}最大非零子式的阶数；\textbf{（3）}行（列）向量组的极大无关组所含向量个数。行秩 $=$ 列秩 $=$ 秩。
+
+\begin{corebox}[秩不等式体系（必背）]
+设 $A$ 为 $m\times n$，$B$ 为 $n\times s$：
+\[
+\rank A^{\mathsf T}=\rank A,\quad \rank(kA)=\rank A\ (k\neq 0),
+\]
+\[
+\rank(A+B)\le \rank A+\rank B,\qquad \rank(AB)\le\min\{\rank A,\rank B\},
+\]
+\[
+\rank A+\rank B-n\le \rank(AB)\quad\text{（Sylvester 不等式）},
+\]
+\[
+\rank(ABC)\ge\rank(AB)+\rank(BC)-\rank(B)\quad\text{（Frobenius）},
+\]
+\[
+\rank\begin{pmatrix}A&O\\O&B\end{pmatrix}=\rank A+\rank B,\qquad
+\rank\begin{pmatrix}A&C\\O&B\end{pmatrix}\ge \rank A+\rank B,
+\]
+\[
+\rank(A^{\mathsf T}A)=\rank A,\qquad AB=O\ \Longrightarrow\ \rank A+\rank B\le n .
+\]
+\end{corebox}
+
+\begin{tipbox}[Sylvester 的分块打洞证明（考证明题时要会写）]
+对 $A_{m\times n},B_{n\times s}$，考虑
+\[
+\begin{pmatrix}A&O\\-I_n&B\end{pmatrix}
+\xrightarrow{\text{行变换}}
+\begin{pmatrix}A&O\\O&AB\end{pmatrix}\text{（用 }A\text{ 消去左下角）},
+\]
+两侧秩都等于 $\rank A+\rank(AB)$；再换一种消元顺序可得秩为 $\rank B+\rank(AB)$ 的比较式，配合 $\rank\begin{pmatrix}A&O\\-I&B\end{pmatrix}=n+\rank(AB)$ 即得不等式。注意 $AB$ 与 $BA$ 是不同的矩阵，证明中不可混用。
+\end{tipbox}
+
+\section{伴随矩阵的秩与秩 1 引理}
+
+\begin{corebox}
+\[
+\rank A^{*}=\begin{cases}n,&\rank A=n,\\ 1,&\rank A=n-1,\\ 0,&\rank A\le n-2,\end{cases}
+\]
+秩 1 阵 $A=uv^{\mathsf T}$（$\rank A=1$）满足 $A^2=(\tr A)A$，且 $\det(I+A)=1+\tr A$。
+\end{corebox}
+
+\begin{exbox}[例 4.1　$A^2=2A$ 必可对角化]
+设 $A^2=2A$。由 $A(A-2I)=O$ 得
+\[
+n=\rank I=\rank\bigl(A+(2I-A)\bigr)\le \rank A+\rank(2I-A),
+\]
+又 $\rank A+\rank(2I-A)\le n$（Sylvester，因为 $A(2I-A)=2A-2A^2=O$），故 $\rank A+\rank(2I-A)=n$。$A$ 的特征值只能是 $0$ 或 $2$，且
+\[
+\rank(A-2I)=\rank(2I-A)=n-\rank A=\text{特征值 }2\text{ 的代数重数},
+\]
+几何重数 $=$ 代数重数，故 $A$ 相似于 $\begin{pmatrix}2I_r&O\\O&O\end{pmatrix}$，其中 $r=\rank A=\tr A$。
+\srctag{2018-2019 期末卷大题（同型：幂等矩阵可对角化）}
+\end{exbox}
+
+\begin{trapbox}
+$\rank(AB)=\rank(BA)$ 不成立：取 $A=xy^{\mathsf T},B=uv^{\mathsf T}$ 且 $y^{\mathsf T}u=0$，则 $AB=O$ 而 $BA=(v^{\mathsf T}x)\,uy^{\mathsf T}$ 可以非零。$\det(AB)=\det(BA)$ 仅对同阶方阵成立。
+\end{trapbox}
+
+\chapter{线性方程组}
+
+\section{解的判别与结构}
+
+\begin{corebox}[判别表]
+对 $n$ 元线性方程组 $Ax=b$，记 $\bar A=(A,b)$：
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+条件 & 结论 \\
+\midrule
+$\rank A<\rank\bar A$ & 无解 \\
+$\rank A=\rank\bar A=n$ & 唯一解 \\
+$\rank A=\rank\bar A=r<n$ & 无穷多解，含 $n-r$ 个自由变量 \\
+$Ax=O$ & 解空间维数为 $n-\rank A$，基础解系含 $n-\rank A$ 个向量 \\
+\bottomrule
+\end{tabular}
+\end{center}
+非齐次通解 $=$ 一个特解 $\gamma_0+$ 齐次通解 $k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}$。
+\end{corebox}
+
+\begin{tipbox}[三个解定乾坤]
+若 $\alpha_1,\alpha_2,\alpha_3$ 都是 $Ax=b$ 的解且两两之差线性无关，则
+$\alpha_2-\alpha_3,\ \alpha_3-\alpha_1$ 是 $Ax=O$ 的基础解系（当 $\rank A=n-2$ 时），通解为
+\[
+x=\alpha_1+k_1(\alpha_2-\alpha_3)+k_2(\alpha_3-\alpha_1).
+\]
+一般地：\textbf{非齐次解之差是齐次解}；知道 $\rank A$ 与若干个解（或解的线性组合），即可拼出通解。
+\srctag{期中、期末真题均反复出现此型（如 2018-2019 期中卷）}
+\end{tipbox}
+
+\begin{exbox}[例 5.1　由部分解信息求通解（完整真题）]
+设四元线性方程组 $Ax=b$ 满足 $\rank A=3$，$\alpha_1,\alpha_2,\alpha_3$ 是它的三个解，其中
+\[
+\alpha_1=(1,-2,-3,4)^{\mathsf T},\qquad 5\alpha_2-2\alpha_3=(2,0,2,0)^{\mathsf T}.
+\]
+（1）证明该方程组是非齐次的；（2）求通解。
+\par\textbf{解}：（1）反证：若是齐次的，解空间维数为 $4-3=1$，于是 $\alpha_2,\alpha_3$ 都与 $\alpha_1$ 共线，进而 $5\alpha_2-2\alpha_3$ 与 $\alpha_1$ 共线；但 $(2,0,2,0)^{\mathsf T}$ 与 $(1,-2,-3,4)^{\mathsf T}$ 不成比例，矛盾。故非齐次。
+\par（2）系数和 $3-5+2=0$ 的组合是齐次解：
+\[
+3\alpha_1-5\alpha_2+2\alpha_3=3\alpha_1-(5\alpha_2-2\alpha_3)=(1,-6,-11,12)^{\mathsf T}=:x_0\neq O,
+\]
+而齐次解空间维数为 $1$，故 $x_0$ 就是基础解系，通解为
+\[
+x=\alpha_1+t\,x_0=(1,-2,-3,4)^{\mathsf T}+t\,(1,-6,-11,12)^{\mathsf T}.
+\]
+\srctag{2019-2020 第二学期期末 大题三（14 分，数值与解答一致）}
+\end{exbox}
+
+\section{含参方程组的讨论流程}
+
+\begin{enumerate}
+  \item 先看参数是否出现在系数矩阵行列式中：方阵情形先算 $\det A$，非零分支直接用 Cramer 或求逆；
+  \item $\det A=0$（或非方阵）分支：对 $(A\mid b)$ 做初等行变换，按 $\rank A$ 与 $\rank\bar A$ 是否相等、是否等于 $n$ 分类；
+  \item 分类完成后\textbf{逐分支写出通解}，不要只答``有无解''；
+  \item 填空/选择中出现``有唯一解''``无解''等字眼时，条件翻译成秩的语言。
+\end{enumerate}
+
+\begin{trapbox}
+$AB=O$ 时，$B$ 的每一列都是 $Ax=O$ 的解，因此 $B$ 的列向量组落在 $N(A)$ 中，得 $\rank B\le n-\rank A$。这是``$AB=O\Rightarrow \rank A+\rank B\le n$''的正确推导路径，不要写``两边取秩''这种无意义步骤。
+\end{trapbox}
+
+\chapter{向量组、线性空间与基变换}
+
+\section{线性相关性的判别}
+
+\begin{corebox}[相关性判别速查]
+\begin{itemize}
+  \item 向量个数 $m>$ 维数 $n$ $\Rightarrow$ 必线性相关；
+  \item $m=n$ 时：相关 $\iff \det A=0$（$A$ 以向量为列）；
+  \item 部分组相关 $\Rightarrow$ 整体相关；整体无关 $\Rightarrow$ 任何部分组无关；
+  \item 无关组``加长''（接分量）仍无关；相关组``截短''仍相关；
+  \item $\alpha_1,\dots,\alpha_s$ 相关 $\iff$ 其中某向量可由其余表示；无关时表示法唯一；
+  \item 以向量组为行（列）作矩阵，其秩 $=$ 向量组的秩；极大无关组用初等行变换求。
+\end{itemize}
+\end{corebox}
+
+\begin{tipbox}[正定性证线性无关（真题套路）]
+设 $A$ 正定，$\alpha_i^{\mathsf T}A\alpha_j=0\ (i\neq j)$，则 $\alpha_1,\dots,\alpha_s$ 线性无关。
+证：设 $\sum k_i\alpha_i=0$，令 $x=\sum k_i\alpha_i$，则
+\[
+0< x^{\mathsf T}Ax=\sum_{i,j}k_ik_j\alpha_i^{\mathsf T}A\alpha_j=\sum_i k_i^2\,\alpha_i^{\mathsf T}A\alpha_i
+\]
+（交叉项全为零），故每个 $k_i=0$。
+\srctag{2018-2019 期末卷大题；Gram 方阵 $(\langle\alpha_i,\alpha_j\rangle)$ 的秩 $=$ 向量组秩为同源题}
+\end{tipbox}
+
+\section{线性空间、基与坐标}
+
+\begin{itemize}
+  \item \textbf{子空间判据}：非空，且对加法与数乘封闭（含零向量）；
+  \item $R_n[x]$（次数 $<n$ 的多项式）以 $\{1,x,\dots,x^{n-1}\}$ 为基，维数 $n$；
+  \item \textbf{维数公式}：$\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)$；
+  \item \textbf{直和判据}：$V_1+V_2$ 为直和 $\iff$ 零向量分解唯一 $\iff V_1\cap V_2=\{O\}$ $\iff \dim(V_1+V_2)=\dim V_1+\dim V_2$。
+\end{itemize}
+
+\section{线性变换与基变换（大题主考区）}
+
+\begin{corebox}[三个矩阵关系（一字不差地背）]
+\begin{enumerate}
+  \item \textbf{线性变换在基下的矩阵}：$(\mathcal A\alpha_1,\dots,\mathcal A\alpha_n)=(\alpha_1,\dots,\alpha_n)A$，第 $j$ 列是 $\mathcal A\alpha_j$ 在基下的坐标；
+  \item \textbf{过渡矩阵}：$(\beta_1,\dots,\beta_n)=(\alpha_1,\dots,\alpha_n)T$，坐标变换 $x_{\alpha}=Tx_{\beta}$；
+  \item \textbf{换基公式}：同一变换在新基 $\beta$ 下的矩阵为 $T^{-1}AT$。
+\end{enumerate}
+自然基与任意基混用时：先写出从自然基到 $\alpha$ 基的矩阵 $B$（列＝基向量），任意向量 $x$ 的坐标为 $B^{-1}x$，变换矩阵 $E=BA^{-1}$ 之类的组合要按``列＝像的坐标''逐列验证。
+\srctag{2020-2021、2019-2020 期末卷大题}
+\end{corebox}
+
+\begin{exbox}[例 6.1　三维线性变换对角化（完整版）]
+设 $(\mathcal A\alpha_1,\mathcal A\alpha_2,\mathcal A\alpha_3)^{\mathsf T}=A(\alpha_1,\alpha_2,\alpha_3)^{\mathsf T}$ 给出
+\[
+A=\begin{pmatrix}-1&1&3\\4&2&-4\\-3&-3&5\end{pmatrix},
+\]
+求基使 $\mathcal A$ 的矩阵为对角阵。
+\par\textbf{解}：$\tr A=6$，$\det A=-24$，特征多项式根为 $\lambda=6,2,-2$。
+\[
+\lambda=6:\ A-6I\ \text{行化简}\Rightarrow \xi_1=(-1,2,-3)^{\mathsf T};
+\]
+\[
+\lambda=2:\ \xi_2=(1,0,1)^{\mathsf T};\qquad
+\lambda=-2:\ \xi_3=(1,-1,0)^{\mathsf T}.
+\]
+三个特征向量线性无关（属于不同特征值），取 $T=(\xi_1,\xi_2,\xi_3)$，则
+\[
+T^{-1}AT=\operatorname{diag}(6,2,-2),
+\]
+即以 $\xi_1,\xi_2,\xi_3$ 为基时 $\mathcal A$ 的矩阵为对角阵。
+\srctag{2024-2025 期末卷大题三（数值与答案一致）}
+\end{exbox}
+
+\begin{exbox}[例 6.2　矩阵空间上的线性变换]
+设 $M=\begin{pmatrix}7&1\\2&7\end{pmatrix}$，定义 $\mathcal A(X)=MX-XM$，$X$ 取遍二阶实矩阵。
+\par\textbf{解}：取基 $E_{11},E_{12},E_{21},E_{22}$，逐个计算：
+\[
+\mathcal A(E_{11})=\begin{pmatrix}0&-1\\2&0\end{pmatrix},\quad
+\mathcal A(E_{12})=\begin{pmatrix}-2&0\\0&2\end{pmatrix},\quad
+\mathcal A(E_{21})=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+\mathcal A(E_{22})=\begin{pmatrix}0&1\\-2&0\end{pmatrix}.
+\]
+按``第 $j$ 列 $=\mathcal A E_j$ 的坐标''写出 $4\times4$ 矩阵
+\[
+A=\begin{pmatrix}
+0&-2&1&0\\
+-1&0&0&1\\
+2&0&0&-2\\
+0&2&-1&0
+\end{pmatrix}.
+\]
+$\tr A=0$；解 $\mathcal A(X)=O$ 得 $MX=XM$，即 $X=a(E_{11}+E_{22})+b(E_{12}+2E_{21})$，核维数 $2$；再由 $\mathcal A^2\ne O$、$\mathcal A$ 非零且 $A$ 的秩为 $2$，得特征值
+\[
+\lambda=0,0,\ \pm 2\sqrt2 .
+\]
+\textbf{勿忘换回矩阵}：特征向量是 $4$ 维坐标，要乘回去写成 $2\times2$ 矩阵才是最终答案。
+\srctag{2023-2024 期末卷大题五（$M$ 与特征值一致，核基与之一致）}
+\end{exbox}
+
+\begin{exbox}[例 6.3　基变换数值题（高频大题标准流程）]
+$\R^3$ 上线性变换 $\mathcal A$ 把
+\[
+\alpha_1=\begin{pmatrix}2\\3\\5\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}0\\1\\2\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}1\\0\\0\end{pmatrix}
+\]
+分别映为
+\[
+\beta_1=\begin{pmatrix}1\\2\\0\end{pmatrix},\quad
+\beta_2=\begin{pmatrix}2\\4\\-1\end{pmatrix},\quad
+\beta_3=\begin{pmatrix}3\\0\\5\end{pmatrix}.
+\]
+求 $\mathcal A$ 在基 $\alpha_1,\alpha_2,\alpha_3$ 下的矩阵与在自然基下的矩阵。
+\par\textbf{解}：记 $M=(\alpha_1,\alpha_2,\alpha_3)$，$N=(\beta_1,\beta_2,\beta_3)$，则 $\mathcal A M=N$。
+\textbf{（1）}$\mathcal A M=MX$（$X$ 为 $\alpha$ 基下的矩阵）$\Rightarrow X=M^{-1}N$。由 $\det M=1$，$M^{-1}=\begin{pmatrix}0&2&-1\\0&-5&3\\1&-4&2\end{pmatrix}$，故
+\[
+X=M^{-1}N=\begin{pmatrix}4&9&-5\\-10&-23&15\\-7&-16&13\end{pmatrix}.
+\]
+\textbf{（2）}自然基 $e_1,e_2,e_3$ 下：$\mathcal A(e_1,e_2,e_3)=\mathcal A M\,M^{-1}=NM^{-1}$，故自然基下矩阵为
+\[
+B=NM^{-1}=\begin{pmatrix}3&-20&11\\0&-16&10\\5&-15&7\end{pmatrix}.
+\]
+口诀：\textbf{像在前、基在后}——$\mathcal A(\text{基})=(\text{像})=(\text{基})\times(\text{所求矩阵})$，解出所求矩阵即可。
+\srctag{2019-2020 第二学期期末 大题五（14 分，$M^{-1}$、两个答案矩阵均与源卷一致）}
+\end{exbox}
+
+\chapter{特征值与相似对角化}
+
+\section{基本性质}
+
+\begin{corebox}[特征值必背性质]
+\begin{enumerate}
+  \item $\tr A=\sum\lambda_i$，$\det A=\prod\lambda_i$；
+  \item $A\xi=\lambda\xi\Rightarrow$
+  $A^m\xi=\lambda^m\xi$，$f(A)\xi=f(\lambda)\xi$，$A^{-1}\xi=\lambda^{-1}\xi$（$A$ 可逆），$A^{*}\xi=\frac{\det A}{\lambda}\xi$；
+  \item $kA$ 的特征值为 $k\lambda$；$A^{\mathsf T}$ 与 $A$ 特征多项式相同；
+  \item $AB$ 与 $BA$ 有相同的\textbf{非零}特征值；$A$ 可逆时 $AB\sim BA$（$B^{-1}(AB)B=BA$）；
+  \item 不同特征值的特征向量线性无关；$n$ 个互异特征值 $\Rightarrow$ 必可对角化；
+  \item 几何重数 $\le$ 代数重数；可对角化 $\iff$ 每个特征值 $m_i=n_i$ $\iff$ $\rank(A-\lambda_i I)=n-n_i$ 对所有 $i$ 成立。
+\end{enumerate}
+\end{corebox}
+
+\begin{tipbox}[相似求参数的两板斧]
+$A\sim B$ 时：\textbf{（1）}迹相等；\textbf{（2）}行列式相等；\textbf{（3）}对已知特征值 $\lambda_0$，$\rank(A-\lambda_0 I)$ 等于 $n$ 减去其重数。填空题用（1）（2）几乎必中，解答题补（3）验重数。
+\srctag{2024-2025、2021-2022、2019-2020、2018-2019、2017-2018 各卷填空反复出现}
+\end{tipbox}
+
+\section{特殊矩阵的特征值速查}
+
+\begin{corebox}[速查表]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+矩阵 & 特征值 \\
+\midrule
+幂等 $A^2=A$ & $\lambda\in\{0,1\}$，且 $A\sim\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$，$r=\tr A$ \\
+对合 $A^2=I$ & $\lambda\in\{1,-1\}$ \\
+$A^2+3A+2I=O$ & $\lambda\in\{-1,-2\}$ \\
+全 1 阵 $J$ & $\lambda=n,\ \underbrace{0,\dots,0}_{n-1}$，$J\sim\diag(n,0,\dots,0)$ \\
+秩 1 阵 $uv^{\mathsf T}$ & $\lambda=\tr A=v^{\mathsf T}u$ 与 $0$ \\
+镜面 $x\mapsto x-2(x,\gamma)\gamma$ & $\lambda=1\ (n-1\text{ 重}),\ 1-2(\gamma,\gamma)$ \\
+正交阵 & $|\lambda|=1$；实特征值只能是 $\pm1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+全 1 阵推论：$f(J)=\dfrac{f(n)}{n}J$（把 $J^k=n^{k-1}J$ 代入多项式）。
+\srctag{幂等：2018-2019 期末大题；$A^2+3A+2I$：2017-2018 期末大题；$J$：2018-2019 期末大题；镜面：2020-2021 期末填空；$\beta\alpha^{\mathsf T}$ 型：2019-2020 期末填空}
+\end{corebox}
+
+\begin{exbox}[例 7.1　$f(A)$ 的行列式（填空主力）]
+若 $A$ 的特征值为 $\lambda_1,\dots,\lambda_n$，则 $\det f(A)=\prod_i f(\lambda_i)$。例如特征值为 $1,2,3$ 时
+\[
+\det(kI-A)=(k-1)(k-2)(k-3),\qquad \det(2I+A)=(3)(4)(5)=60 .
+\]
+先由迹、行列式或已知特征值确定 $\{\lambda_i\}$，再代多项式，最后乘积。
+\end{exbox}
+
+\section{相似与上三角化}
+
+\begin{corebox}
+\begin{itemize}
+  \item 相似不变量：特征多项式、迹、行列式、秩、每个 $\rank(A-\lambda I)$。不变量对不上 $\Rightarrow$ 不相似；对得上还需给出变换矩阵 $P$ 才算证明相似。
+  \item 与数量阵 $\lambda I$ 相似的矩阵只能是它自身（$P^{-1}(\lambda I)P=\lambda I$）——反证题专用。
+  \item \textbf{Schur 上三角化}：任意复方阵相似于上三角阵。证明模板：取特征向量 $\xi_1$，扩充为基 $\xi_1,\eta_2,\dots,\eta_n$，则 $A$ 在该基下矩阵为 $\begin{pmatrix}\lambda_1&*\\O&A_1\end{pmatrix}$，对 $A_1$ 归纳。
+  \srctag{2021-2022 期末大题要求完整证明；2024-2025 填空考 $Q^{-1}AQ$ 上三角}
+  \item 不可对角化的链条构造：$\mathcal A^{k}\alpha=O$ 而 $\mathcal A^{k-1}\alpha\ne O$ 时，$\alpha,\mathcal A\alpha,\dots,\mathcal A^{k-1}\alpha$ 线性无关，且该链说明特征向量不够，$\mathcal A$ 不可对角化。
+\end{itemize}
+\end{corebox}
+
+\chapter{欧氏空间与正交变换}
+
+\section{内积、度量矩阵与 Schmidt 正交化}
+
+\begin{corebox}[度量矩阵三板斧]
+\begin{enumerate}
+  \item $\langle u,v\rangle=x^{\mathsf T}Gy$，其中 $G=(\langle\alpha_i,\alpha_j\rangle)$ 为\textbf{度量矩阵}（Gram 阵），正定；
+  \item 换基：新基 $\beta=\alpha T$ 时 $G_{\beta}=T^{\mathsf T}GT$；长度 $\|x\|=\sqrt{x^{\mathsf T}Gx}$；
+  \item Schmidt 正交化：
+  \[
+  \beta_k=\alpha_k-\sum_{i<k}\frac{\langle\alpha_k,\beta_i\rangle}{\langle\beta_i,\beta_i\rangle}\,\beta_i,
+  \qquad e_k=\frac{\beta_k}{\|\beta_k\|}.
+  \]
+\end{enumerate}
+矩阵空间内积 $\langle A,B\rangle=\tr(A^{\mathsf T}B)$ 满足内积三公理（对称、双线性、正定）。
+\end{corebox}
+
+\begin{exbox}[例 8.1　积分内积下的标准正交基]
+在 $R_3[x]$ 上取 $\langle f,g\rangle=\int_{-1}^{1}f(x)g(x)\,\mathrm dx$，把 $\{1,x,x^2\}$ 正交化。
+\par\textbf{解}：$\beta_1=1$；$\langle x,1\rangle=0$，$\beta_2=x$；
+\[
+\beta_3=x^2-\frac{\langle x^2,1\rangle}{\langle 1,1\rangle}\cdot 1=x^2-\frac{1}{3},
+\qquad \|\beta_3\|^2=\int_{-1}^{1}\Bigl(x^2-\frac13\Bigr)^2\mathrm dx=\frac{8}{45}.
+\]
+单位化得
+\[
+e_1=\frac{\sqrt2}{2},\qquad e_2=\frac{\sqrt6}{2}x,\qquad
+e_3=\frac{\sqrt{10}}{4}(3x^2-1).
+\]
+\srctag{习题讲义第 8 章习题同型；2021-2022、2023-2024 期末大题均要求完整正交化}
+\end{exbox}
+
+\section{正交补、投影与最佳逼近}
+
+\begin{corebox}
+$\beta$ 在标准正交基 $e_1,\dots,e_m$ 下的正交投影为
+\[
+\operatorname{proj}_W\beta=\sum_{i=1}^m\langle\beta,e_i\rangle e_i,
+\]
+这就是 $W$ 中对 $\beta$ 的\textbf{最佳逼近元}。一般基下先 Schmidt，再投影。最小二乘解 $x_0$ 满足法方程 $A^{\mathsf T}Ax_0=A^{\mathsf T}b$。
+\end{corebox}
+
+\begin{exbox}[例 8.2　多项式最佳逼近（两道真题同源）]
+内积 $\langle f,g\rangle=\int_{-1}^{1}fg\,\mathrm dx$，$W=\operatorname{span}\{x,x^2\}$：
+\[
+\langle x^3,x\rangle=\frac25,\quad \langle x,x\rangle=\frac23\ \Rightarrow\ \text{系数}\ \frac35;
+\qquad
+\langle x^3,x^2\rangle=\frac23,\quad \langle x^2,x^2\rangle=\frac25\ \Rightarrow\ \text{系数}\ \frac53 .
+\]
+故 $x^3$ 在 $W$ 中的最佳逼近为 $k(x)=\dfrac35x+\dfrac53x^2$。
+若 $W=\operatorname{span}\{x\}$（2021-2022 卷），最佳逼近为 $p(x)=\dfrac35x$。
+\srctag{2023-2024、2021-2022 期末卷大题}
+\end{exbox}
+
+\section{正交变换与实对称矩阵}
+
+\begin{corebox}[正交变换等价条件]
+$\mathcal Q$ 是正交变换 $\iff$ 保持内积 $\iff$ 保持模长 $\iff$ 把标准正交基映为标准正交基。正交阵 $Q$：$Q^{\mathsf T}Q=I$，$\det Q=\pm1$，复特征值模为 $1$，实特征值为 $\pm1$；\textbf{奇数阶}且 $\det Q=1$ 的正交阵必有特征值 $1$（旋转必有转轴）；\textbf{上三角正交阵必为对角阵}（判断题高频）。
+\end{corebox}
+
+\begin{corebox}[实对称矩阵四大性质]
+\begin{enumerate}
+  \item 特征值全为实数；
+  \item 不同特征值的特征向量正交；
+  \item 必可对角化；
+  \item 存在正交阵 $Q$ 使 $Q^{\mathsf T}AQ=\diag(\lambda_1,\dots,\lambda_n)$。
+\end{enumerate}
+有相同特征多项式的实对称阵必相似（都在对角化后相同）——判断题考过；但``相似 $+$ 相合''要分清：正交相似才同时保证两者。
+\end{corebox}
+
+\begin{tipbox}[旋转矩阵的读数方法（2024-2025 期末附注原文思想）]
+三阶旋转矩阵 $=$ $\det=1$ 的正交阵；转轴是 $\lambda=1$ 的特征向量；转角满足
+\[
+\cos\theta=\frac{\tr Q-1}{2}\quad(\text{三阶}).
+\]
+2024-2025 期末卷即由二次曲面标准形读出转轴 $(1,1,0)^{\mathsf T}$、$\cos\theta=\frac13$。
+\end{tipbox}
+
+\begin{exbox}[例 8.3　由特征信息重构实对称阵]
+实对称 $A$ 的特征值为 $1,1,-1$，且 $-1$ 对应特征向量 $(1,1,1)^{\mathsf T}$，$|\det A|=-\det A$。求 $A$。
+\par\textbf{解}：$A$ 是关于平面 $x+y+z=0$ 的镜面反射：
+\[
+A=I-\frac{2}{\|(1,1,1)\|^2}\,(1,1,1)(1,1,1)^{\mathsf T}=I-\frac23J
+=\frac13\begin{pmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{pmatrix}.
+\]
+验证：$\tr A=1$，特征值 $1,1,-1$ 之和为 $1$，$\det A=-1$，全部吻合。
+\srctag{2019-2020 期末卷大题一（数值一致）}
+\end{exbox}
+\chapter{二次型与二次曲面}
+
+\section{二次型的矩阵表示、合同与惯性定理}
+
+二次型 $f(x_1,\dots,x_n)=\sum a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j$ 唯一对应\textbf{对称矩阵} $A=(a_{ij})$（交叉项系数减半放进矩阵），$f=x^{\mathsf T}Ax$。
+
+\begin{corebox}[合同与惯性定理]
+\begin{itemize}
+  \item 可逆线性变换 $x=Cy$ 后矩阵变为 $C^{\mathsf T}AC$（\textbf{合同变换}）；正交变换是 $C=Q$ 的特例，此时合同且相似；
+  \item \textbf{惯性定理}：无论用什么可逆变换化成的规范形 $y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2$ 中，正惯性指数 $p$、负惯性指数 $q$、秩 $r=p+q$ 都是唯一不变的量；
+  \item 两实对称阵合同 $\iff$ 正、负惯性指数分别相同；
+  \item 合同、相似、等价三者互不蕴含（正交合同 $=$ 相似 $+$ 合同）。
+\end{itemize}
+\end{corebox}
+
+\section{正交变换法化标准形（大题第一高频）}
+
+\begin{corebox}[五步标准流程（每一步都是踩分点）]
+\begin{enumerate}
+  \item 写出二次型矩阵 $A$（对称化：交叉项系数除以 2）；
+  \item 解特征方程 $\det(\lambda I-A)=0$，求出全部特征值（验算：$\sum\lambda_i=\tr A$，$\prod\lambda_i=\det A$）；
+  \item 对每个特征值解 $(\lambda I-A)x=O$ 求特征向量；同一特征值的特征向量还要做 \textbf{Schmidt 正交化}；
+  \item 全部单位化后排成正交阵 $P$，则 $P^{\mathsf T}AP=\diag(\lambda_1,\dots,\lambda_n)$；
+  \item 写出标准形（系数顺序与 $P$ 的列顺序一致！），代回 $x=Py$。
+\end{enumerate}
+\end{corebox}
+
+\begin{exbox}[例 9.1　完整真题：正交变换＋判曲面]
+用正交变换化 $Q(x_1,x_2,x_3)=x_1^2+4x_2^2+x_3^2-4x_1x_2-8x_1x_3-4x_2x_3$ 为标准形，写出正交矩阵，并判断 $Q=1$ 的曲面类型。
+\par\textbf{解}：
+\[
+A=\begin{pmatrix}1&-2&-4\\-2&4&-2\\-4&-2&1\end{pmatrix},\qquad
+\lambda=5,\ 5,\ -4\quad(\tr A=6,\ \det A=-100\ \text{验算通过}).
+\]
+$\lambda=5$：$(5I-A)x=O$ 得特征向量 $(1,-2,0)^{\mathsf T}$、$(-4,-2,5)^{\mathsf T}$（两者已正交）；$\lambda=-4$：得 $(2,1,2)^{\mathsf T}$（验算 $A(2,1,2)^{\mathsf T}=(-8,-2,-8)^{\mathsf T}$），与前者均正交。单位化后取
+\[
+P=\begin{pmatrix}
+\frac{1}{\sqrt5}&-\frac{4}{3\sqrt5}&\frac{2}{3}\\[2pt]
+-\frac{2}{\sqrt5}&-\frac{2}{3\sqrt5}&\frac{1}{3}\\[2pt]
+0&\frac{5}{3\sqrt5}&\frac{2}{3}
+\end{pmatrix}
+\quad\text{（列顺序对应 }5,5,-4\text{）},
+\]
+标准形为 $g=5y_1^2+5y_2^2-4y_3^2$。$Q=1$ 即 $\frac{y_1^2}{1/5}+\frac{y_2^2}{1/5}-\frac{y_3^2}{1/4}=1$：两个正号、一个负号，右端为 $1$，是\textbf{单叶双曲面}。
+\srctag{2019-2020 第二学期期末 大题六（16 分，矩阵、特征值与源卷一致；特征向量答案不唯一）}
+\end{exbox}
+
+\section{配方法与含参正定}
+
+\begin{tipbox}[配方法（当题目不要求正交变换时用）]
+逐个把 $x_1$ 的完全平方配出来：含 $x_1$ 的项凑成 $a_{11}(x_1+\cdots)^2$；若 $a_{11}=0$，先交换变量或作 $x_1=x_1'+x_2'$ 制造平方项。配方得到的可逆变换 $x=Cy$ 直接给出标准形，且由规范形可读出正负惯性指数。注意：配方法得到的系数\textbf{不是}特征值，只有正交变换法的系数才是特征值。
+\end{tipbox}
+
+\begin{corebox}[正定判据（五条等价）]
+$A$ 实对称，下列等价：
+\begin{enumerate}
+  \item $\forall x\neq O$，$x^{\mathsf T}Ax>0$（定义）；
+  \item 各阶\textbf{顺序主子式}全 $>0$；
+  \item 特征值全 $>0$；
+  \item 正惯性指数 $p=n$；
+  \item 存在可逆 $C$ 使 $A=C^{\mathsf T}C$（即 $A\sim I$ 的合同版：合同于 $I$）。
+\end{enumerate}
+负定 $\iff$ 奇数阶顺序主子式 $<0$ 且偶数阶 $>0$。半正定 $\iff$ 特征值 $\ge0$ $\iff$ 所有主子式 $\ge0$（注意是\textbf{主}子式不是顺序主子式）。
+\end{corebox}
+
+\begin{exbox}[例 9.2　含参二次型正定]
+讨论 $t$ 使 $f(x_1,x_2,x_3)=x_1^2+x_2^2+5x_3^2+2tx_1x_2+2x_1x_3+2x_2x_3$ 正定。
+\par\textbf{解}：$A=\begin{pmatrix}1&t&1\\t&1&1\\1&1&5\end{pmatrix}$。
+\[
+\Delta_1=1>0,\qquad \Delta_2=1-t^2,\qquad
+\Delta_3=\det A=3+2t-5t^2=-(5t+3)(t-1).
+\]
+$\Delta_2>0\iff |t|<1$；$\Delta_3>0\iff -\tfrac35<t<1$。两者取交：
+\[
+\boxed{-\tfrac35<t<1}
+\]
+\srctag{同型真题：2019-2020 第二学期期末大题（其答案为 $t\in(1-\sqrt5,\,1+\sqrt5)$，由 $5-(t-1)^2>0$ 解出）}
+\end{exbox}
+
+\begin{corebox}[行列式的均值不等式（证明题利器）]
+$A$ 为 $n$ 阶实对称（半）正定阵时
+\[
+\det A=\prod_{i=1}^n\lambda_i\le\Bigl(\frac{\tr A}{n}\Bigr)^{\! n},
+\]
+等号成立 $\iff$ 所有特征值相等。真题用法：设 $5$ 阶实对称阵 $\tr A=50$，则 $\det A\le 10^5$；若再有条件排除 $A=10I$（等号时全部特征值为 $10$，$A$ 相似于 $10I$，而与数量阵相似的只有它自身），则 $\det A<10^5$。
+\srctag{2019-2020 第一学期期末大题（$n=5$，$\tr A=50$）}
+\end{corebox}
+
+\begin{exbox}[例 9.3　含参正交变换（先求参数再对角化）]
+实二次型 $Q=x_1^2-2x_2^2-2x_3^2-4x_1x_2+4x_1x_3+ax_2x_3$ 经正交变换 $X=PY$ 化为 $by_1^2+2y_2^2-7y_3^2$。求 $a,b$ 与正交矩阵 $P$，并判断 $Q=1$ 的曲面类型。
+\par\textbf{解}：
+\[
+A=\begin{pmatrix}1&-2&2\\-2&-2&\frac a2\\[1pt]2&\frac a2&-2\end{pmatrix}
+\sim \diag(b,2,-7).
+\]
+迹相等：$1-2-2=-3=b+2-7\Rightarrow b=2$。特征值为 $2,2,-7$；$\lambda=2$ 的几何重数为 $2$，故 $\rank(A-2I)=1$。而
+\[
+A-2I=\begin{pmatrix}-1&-2&2\\-2&-4&\frac a2\\[1pt]2&\frac a2&-4\end{pmatrix}
+\]
+的第 2、3 行成比例（第 3 行 $=$ 第 2 行的 $-1$ 倍），得 $\frac a2=4$，即 $a=8$。
+\par $\lambda=2$：特征向量 $(2,-1,0)^{\mathsf T}$、$(2,4,5)^{\mathsf T}$（已正交）；$\lambda=-7$：$(1,2,-2)^{\mathsf T}$（与前者均正交）。单位化：
+\[
+P=\begin{pmatrix}
+\frac{2}{\sqrt5}&\frac{2}{3\sqrt5}&\frac13\\[2pt]
+-\frac{1}{\sqrt5}&\frac{4}{3\sqrt5}&\frac23\\[2pt]
+0&\frac{5}{3\sqrt5}&-\frac23
+\end{pmatrix},
+\qquad g=2y_1^2+2y_2^2-7y_3^2 .
+\]
+$Q=1$：两正一负、右端 $1$ $\Rightarrow$ \textbf{单叶双曲面}。（特征向量取法不唯一，答案不唯一但标准形唯一。）
+\srctag{2023-2024 第二学期期末 大题三（$a=8$、$b=2$ 与源卷解答一致）}
+\end{exbox}
+
+\section{二次曲面判型（填空必拿分）}
+
+\begin{corebox}[判型表（右端为 $1$ 的情形按正号个数分类）]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+标准方程 & 曲面 \\
+\midrule
+$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$ & 椭球面（$a=b=c$ 为球面） \\
+$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1$ & 单叶双曲面 \\
+$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1$ & 双叶双曲面 \\
+$z=\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}$ & 椭圆抛物面 \\
+$z=\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}$ & 双曲抛物面（马鞍面） \\
+$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=0$ & 二次锥面 \\
+$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ & 椭圆柱面 \\
+\bottomrule
+\end{tabular}
+\end{center}
+口诀：右端为 $1$ 时数正号——$3$ 正椭球、$2$ 正单叶、$1$ 正双叶；右端为 $0$ 是锥面（或退化情形）。
+\end{corebox}
+
+\begin{trapbox}
+\begin{itemize}
+  \item $2y_1^2+2y_2^2-7y_3^2=0$ 是\textbf{锥面}，右端为 $1$ 才是单叶双曲面——先看清右端！
+  \item 含一次项的曲面（如真题 $x^2-y^2-4xz-4yz+2y+z=0$）：先正交旋转消交叉项，再平移消一次项，最后判型；该真题标准形对应\textbf{双曲抛物面}。
+  \item 含参曲面判型需分段讨论：2018-2019 期末真题按 $t$ 的取值区间分别得到单叶双曲面、双叶双曲面等不同类型，勿只答一种。
+  \item 曲面上 $x=Py$ 中 $P$ 的列顺序与标准形系数顺序必须一致，顺序写错全题作废。
+\end{itemize}
+\end{trapbox}
+
+\chapter{选择填空必背结论 31 条}
+
+以下结论按``可直接引用''标准整理。填空题可直接使用；解答题使用前需一句话说明来源（如``由 Sylvester 不等式''）。
+
+\begin{enumerate}
+  \item $|kA|=k^n|A|$；$|A^{\mathsf T}|=|A|$；$|AB|=|A||B|=|BA|$（同阶方阵）。
+  \item $A^*=|A|A^{-1}$（$A$ 可逆）；$|A^*|=|A|^{n-1}$；$AA^*=|A|I$；$(A^*)^*=|A|^{n-2}A$。
+  \item $\rank A^*$：满秩时为 $n$，$\rank A=n-1$ 时为 $1$，$\rank A\le n-2$ 时为 $0$。
+  \item $\lambda^n|\lambda I_m-AB|=\lambda^m|\lambda I_n-BA|$；特别地 $|I+AB|=|I+BA|$。
+  \item 秩 1 阵 $A=uv^{\mathsf T}$：$A^2=(\tr A)A$，$|I+A|=1+\tr A$。
+  \item $\rank(A+B)\le\rank A+\rank B$；$\rank(AB)\le\min\{\rank A,\rank B\}$；Sylvester：$\rank(AB)\ge\rank A+\rank B-n$。
+  \item $\rank(A^{\mathsf T}A)=\rank A$；$AB=O\Rightarrow\rank A+\rank B\le n$ 且 $B$ 的列都是 $Ax=O$ 的解。
+  \item $(A|I)\xrightarrow{\text{行变换}}(I|A^{-1})$；分块 $\begin{pmatrix}A&O\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix}$。
+  \item $A^2+kA+pI=O\Rightarrow$ 对 $A+cI$ 凑因子求逆：$(A+cI)(A+dI)=(c+d-k)A+(cd-p)I$，取 $d=k-c$ 右端即为数量阵。
+  \item 秩 1 幂：$A^k=(\tr A)^{k-1}A$；全 1 阵 $J^k=n^{k-1}J$，$f(J)=\frac{f(n)}{n}J$。
+  \item $(I+B)^k$（$B^2=O$）：$=I+kB$；初等阵 $\begin{pmatrix}1&a\\0&1\end{pmatrix}^n=\begin{pmatrix}1&na\\0&1\end{pmatrix}$。
+  \item $\tr A=\sum\lambda_i$，$|A|=\prod\lambda_i$；$A$ 可逆时 $A^{-1},A^*$ 的特征值为 $1/\lambda_i$、$|A|/\lambda_i$。
+  \item $f(A)$ 的特征值为 $f(\lambda_i)$，故 $|f(A)|=\prod f(\lambda_i)$；$A^{\mathsf T}$ 与 $A^m$ 特征多项式同源。
+  \item $AB$ 与 $BA$ 有相同的非零特征值；$A$ 可逆时 $AB\sim BA$（相似因子 $B$）。
+  \item 可对角化 $\iff$ 每个特征值几何重数 $=$ 代数重数 $\iff\rank(A-\lambda_i I)=n-n_i$；$n$ 个互异特征值必可对角化。
+  \item $A^2=A$：特征值 $\in\{0,1\}$，$A\sim\diag(I_r,O)$，$r=\tr A$；$A^2=I$：特征值 $\in\{1,-1\}$。
+  \item $f(A)=O\Rightarrow$ $A$ 的特征值都是 $f$ 的根（如 $A^2+3A+2I=O\Rightarrow\lambda\in\{-1,-2\}$）。
+  \item 与数量阵 $\lambda I$ 相似的矩阵只有它自身（反证法专用）。
+  \item 实对称阵：特征值全实、异特征值向量正交、必可（正交）对角化；有相同特征多项式的实对称阵必相似。
+  \item 正交阵：$|\lambda|=1$，实特征值 $\pm1$；$\det Q=1$ 的三阶（奇数阶）旋转阵必有特征值 $1$，转轴即其特征向量；上三角正交阵必为对角阵。
+  \item 三阶旋转角：$\cos\theta=\dfrac{\tr Q-1}{2}$。
+  \item Schmidt：$\beta_k=\alpha_k-\sum_{i<k}\frac{\langle\alpha_k,\beta_i\rangle}{\langle\beta_i,\beta_i\rangle}\beta_i$；正交阵各列模长 $1$ 且两两正交。
+  \item 度量矩阵换基 $G'=T^{\mathsf T}GT$；$\langle u,v\rangle=x^{\mathsf T}Gy$；矩阵空间常用 $\langle A,B\rangle=\tr(A^{\mathsf T}B)$。
+  \item 正交投影 $\operatorname{proj}_W\beta=\sum\langle\beta,e_i\rangle e_i$ 即最佳逼近元；最小二乘解满足 $A^{\mathsf T}Ax_0=A^{\mathsf T}b$。
+  \item 维数公式 $\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)$；直和 $\iff V_1\cap V_2=\{O\}$。
+  \item 解空间维数 $=n-\rank A$；非齐次通解 $=$ 特解 $+$ 齐次通解；非齐次两解之差是齐次解。
+  \item 基变换口诀：$(\mathcal A\alpha_1,\dots,\mathcal A\alpha_n)=(\alpha_1,\dots,\alpha_n)A$；$\beta=\alpha T$ 时新基下矩阵为 $T^{-1}AT$，坐标变换 $x_{\alpha}=Tx_{\beta}$。
+  \item 正定五等价：定义、顺序主子式全正、特征值全正、正惯性指数 $=n$、$A=C^{\mathsf T}C$（$C$ 可逆）。
+  \item 实对称（半）正定：$\det A\le(\tr A/n)^n$，等号 $\iff$ 所有特征值相等。
+  \item 相似求参三板斧：迹相等、行列式相等、$\rank(A-\lambda_0I)=n-n_{\lambda_0}$。
+  \item 二次曲面：右端 $1$ 数正号——$3$ 正椭球、$2$ 正单叶双曲面、$1$ 正双叶双曲面；右端 $0$ 是锥面。
+\end{enumerate}
+
+\chapter{判断题高频陷阱清单}
+
+判断题答案规律：约六成``错误''。逐条给出判定理由，考场按此秒判。
+
+\begin{enumerate}
+  \item ``$A^2=A\Rightarrow A=O$ 或 $A=I$''——\textbf{错}。$A=\diag(1,0)$ 即反例（幂等阵只保证相似于 $\diag(I_r,O)$）。
+  \item ``$A^2=I\Rightarrow A=\pm I$''——\textbf{错}。$\diag(1,-1)$ 是反例（对合阵只保证相似于 $\diag(I_s,-I_{n-s})$）。
+  \item ``$\begin{pmatrix}1&a\\0&1\end{pmatrix}$ 与 $I$ 相似''——\textbf{错}。与数量阵相似的只有它自身。
+  \item ``特征多项式相同 $\Rightarrow$ 相似''——\textbf{错}。$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 与 $I$ 反例；\textbf{但若补充``都是实对称阵''则正确}。
+  \item ``$|AB|=|BA|$''——同阶方阵\textbf{对}（$|A||B|$）；但``$\rank(AB)=\rank(BA)$''\textbf{错}。
+  \item ``$A^{\mathsf T}A=O\Rightarrow A=O$''——\textbf{对}。对角元 $\sum_k a_{ki}^2=0$ 逐列推出。
+  \item ``正交阵的行（列）向量组构成 $\R^n$ 的标准正交基''——\textbf{对}。这正是 $Q^{\mathsf T}Q=I$ 的逐列含义。
+  \item ``三阶正交阵必有特征值 $1$''——\textbf{错}。$-I$ 无；正确说法：$\det Q=1$ 时必有。
+  \item ``正交变换保持向量长度与夹角''——\textbf{对}。由保内积推出。
+  \item ``三阶对称方阵全体构成 $9$ 维方阵空间的 $6$ 维子空间''——\textbf{对}。自由元 $=3+2+1=6$。
+  \item ``$\alpha_1,\dots,\alpha_r$ 无关且可由 $\beta_1,\dots,\beta_r$ 表示，则 $\beta_1,\dots,\beta_r$ 无关''——\textbf{对}。表示矩阵可逆，否则 $\alpha$ 组秩 $<r$ 矛盾。
+  \item ``$Ax=O$ 仅有零解 $\Rightarrow$ 对任意 $b$，$Ax=b$ 有唯一解''——\textbf{对}（$A$ 方阵时）。$|A|\ne0$。
+  \item ``实对称阵不同特征值的特征向量正交，因此实对称阵的特征向量必正交''——\textbf{错}。同一特征值内的特征向量未必正交（需 Schmidt）。
+  \item ``$n$ 阶实对称阵 $A$ 满足 $A^2=I$，则 $A$ 是正交阵''——\textbf{对}。$A^{\mathsf T}=A$ 且 $A^{\mathsf T}A=A^2=I$。
+\end{enumerate}
+
+\chapter{大题七大模板}
+
+\section*{模板一　行列式计算}
+\textbf{步骤}：观察行（列）和 $\ra$ 提取公因子 $\ra$ 消出 0 与爪形 $\ra$ 按行（列）展开或递推。
+\textbf{高频武器}：行和相等（加到第一行提取）；爪形公式 $\prod b_i-\prod a_i\cdot\prod\frac{c_i}{b_i}$ 型；三对角递推 $D_n=a_nD_{n-1}-b_nc_nD_{n-2}$；列差型（相邻列相减）化为上三角；$|\,\lambda I-A\,|$ 按 $\lambda$ 展开求特征多项式。
+\textbf{踩分点}：每步注明所用性质（交换变号、倍加不变）；递推要写初始值 $D_1,D_2$。
+
+\section*{模板二　逆矩阵与矩阵方程}
+\textbf{步骤}：从方程解出 $A$ 的多项式关系 $\ra$ 凑出 $(A+cI)\cdot(\cdots)=$ 数量阵 $\ra$ 两边同除。
+\textbf{例}：$A^2-3A+2I=O$ 时，$(A+I)(A-4I)=-6I$，故 $(A+I)^{-1}=\dfrac{4I-A}{6}$；或 $(A|I)$ 行变换直接求。
+\textbf{踩分点}：先验证 $A+cI$ 可逆（给出逆或说明行列式非零）再除。
+
+\section*{模板三　方程组通解（解结构拼装）}
+\textbf{步骤}：求 $\rank A$ $\ra$ 由已知解拼出齐次解（系数和为零的组合）$\ra$ 挑出极大无关组作基础解系 $\ra$ 特解 $+$ 基础解系写出通解。
+\textbf{公式}：$\alpha_i$ 都是非齐次解时，$\sum c_i\alpha_i$（$\sum c_i=0$）是齐次解，$\sum c_i\alpha_i$（$\sum c_i=1$）是非齐次解。
+\textbf{踩分点}：说明基础解系个数 $=n-\rank A$；含参题逐分支作答。
+
+\section*{模板四　基变换与线性变换矩阵}
+\textbf{步骤}：写 $M=(\alpha_1,\dots,\alpha_n)$，$N=(\beta_1,\dots,\beta_n)$ $\ra$ ``像 $=$ 基 $\times$ 矩阵''列方程 $\mathcal AM=N$ $\ra$ 解 $X=M^{-1}N$（$\alpha$ 基下）或 $B=NM^{-1}$（自然基下）$\ra$ 求特征值对角化时再 $T^{-1}AT$。
+\textbf{踩分点}：矩阵空间题（如 $\mathcal A(X)=MX-XM$）按``第 $j$ 列 $=\mathcal AE_j$ 的坐标''逐列写矩阵；答案要换回矩阵形式。
+
+\section*{模板五　特征值与相似对角化}
+\textbf{步骤}：特征方程 $\ra$ 验算迹与行列式 $\ra$ 逐个解特征向量 $\ra$ 判断可对角化（几何重数 $=$ 代数重数）$\ra$ 写 $P^{-1}AP=\diag$；追加小问常为 $|f(A)|=\prod f(\lambda_i)$ 或由 $f(A)=O$ 定特征值。
+\textbf{含参}：先迹、后行列式、再秩定参数。
+\textbf{踩分点}：不同特征值的特征向量自动无关要说一句；不可对角化要指出某特征值几何重数不足。
+
+\section*{模板六　Schmidt 正交化＋最佳逼近}
+\textbf{步骤}：先 Schmidt 得标准正交基 $\{e_i\}$ $\ra$ 投影 $\operatorname{proj}=\sum\langle\beta,e_i\rangle e_i$ $\ra$ 误差 $\beta-\operatorname{proj}$ 与 $W$ 正交（可验算）。
+\textbf{积分内积速查}（$\langle f,g\rangle=\int_{-1}^1fg\,\mathrm dx$）：$\langle1,1\rangle=2$，$\langle x,x\rangle=\frac23$，$\langle x^2,x^2\rangle=\frac25$，$\langle x^3,x\rangle=\frac25$，$\langle x^3,x^2\rangle=\frac23$，奇函数与偶函数正交。
+\textbf{踩分点}：单位化别忘 $\sqrt{\ }$；投影写成分量和形式再合并。
+
+\section*{模板七　正交变换化二次型＋判曲面}
+\textbf{步骤}：对称化写 $A$ $\ra$ 特征值（验迹与行列式）$\ra$ 特征向量 $\ra$ 同特征值内 Schmidt $\ra$ 单位化排 $P$ $\ra$ 标准形与 $P$ 列对应 $\ra$ $Q=1$ 按正号个数判曲面。
+\textbf{踩分点}：$P$ 必须写全（分数根号照写）；最后一步``曲面类型''单独成句作答；含参题先由迹/秩定参。
+
+\section*{附：同时正交对角化证明模板}
+设 $A,B$ 为 $n$ 阶实对称且 $AB=BA$，求证存在正交阵 $P$ 使 $P^{\mathsf T}AP$、$P^{\mathsf T}BP$ 均为对角阵。
+\textbf{证明骨架}：（1）$A$ 正交对角化：$Q^{\mathsf T}AQ=\diag(\lambda_1I_{n_1},\dots,\lambda_sI_{n_s})$；（2）由 $AB=BA$ 得 $B(Q$ 的第 $\lambda_i$ 组特征向量$)$ 仍落在该组张成的子空间 $V_{\lambda_i}$ 内（$A(BQe)=B(ABQe)=\lambda_i BQe$），即各 $V_{\lambda_i}$ 都是 $B$ 的不变子空间；（3）$B$ 在每个 $V_{\lambda_i}$ 上仍是实对称，可在其内部再正交对角化；（4）逐块拼出 $P$，两矩阵同时化为对角阵。
+\srctag{2019-2020 第一学期期末 大题六（原题即此结论）}
+
+\chapter{考前自测卷（仿真一份，含参考答案）}
+
+\noindent\textbf{一、填空题（每题 5 分）}
+
+\begin{enumerate}
+  \item 设 $A$ 为三阶方阵，$|A|=2$，则 $|2A^{-1}+A^{*}|=\underline{\qquad}$。
+  \item 设 $\alpha=(1,2,3)^{\mathsf T}$，$\beta=(1,1,1)^{\mathsf T}$，$A=\alpha\beta^{\mathsf T}$，则 $|I+A|=\underline{\qquad}$。
+  \item 设三阶方阵 $A$ 的特征值为 $1,2,3$，则 $|A^2+A|=\underline{\qquad}$。
+  \item 在 $\int_{-1}^{1}fg\,\mathrm dx$ 内积下，$\|x\|=\underline{\qquad}$。
+  \item 设 $\begin{pmatrix}1&2\\-1&a\end{pmatrix}$ 相似于 $\diag(2,3)$，则 $a=\underline{\qquad}$。
+\end{enumerate}
+
+\noindent\textbf{二、判断题（每题 4 分，对划 $\checkmark$、错划 $\times$）}
+
+\begin{enumerate}
+  \item 若 $A^2=I$，则 $A=\pm I$。
+  \item 与单位阵 $I$ 相似的矩阵只有 $I$ 自身。
+  \item 三阶正交阵必有特征值 $1$。
+  \item 三阶实对称方阵全体构成三阶实方阵空间（$9$ 维）的一个 $6$ 维子空间。
+\end{enumerate}
+
+\noindent\textbf{三、解答题}
+
+\begin{enumerate}
+  \item（15 分）讨论 $\lambda$ 为何值时，方程组
+  $\begin{cases}x_1+x_2+x_3=1\\ x_1+2x_2+3x_3=\lambda\\ 2x_1+3x_2+4x_3=3\end{cases}$
+  无解、有唯一解、有无穷多解；并在无穷多解时求通解。
+  \item（15 分）设 $A=\begin{pmatrix}2&0&0\\0&3&2\\0&2&3\end{pmatrix}$，求正交阵 $P$ 使 $P^{\mathsf T}AP$ 为对角阵，并计算 $|A-3I|$。
+  \item（15 分）在 $R_3[x]$ 上取内积 $\langle f,g\rangle=\int_{-1}^{1}fg\,\mathrm dx$，求 $x^3$ 在 $W=\operatorname{span}\{x,x^2\}$ 中的最佳逼近元。
+  \item（16 分）用正交变换化二次型 $Q=2x_1^2+2x_2^2+3x_3^2+2x_1x_2$ 为标准形，写出正交矩阵，并判断 $Q=1$ 的曲面类型。
+\end{enumerate}
+
+\section*{参考答案}
+
+\noindent\textbf{填空}\quad
+1. $A^{*}=|A|A^{-1}=2A^{-1}$，$2A^{-1}+A^{*}=4A^{-1}$，$|4A^{-1}|=\dfrac{4^3}{2}=32$。\quad
+2. $\tr A=\beta^{\mathsf T}\alpha=6$，秩 1 得 $|I+A|=1+\tr A=7$。\quad
+3. $\prod(\lambda_i^2+\lambda_i)=2\cdot6\cdot12=144$。\quad
+4. $\sqrt{2/3}$。\quad
+5. 迹：$1+a=5\Rightarrow a=4$（行列式 $4+2=6=2\times3$ 验算通过）。
+
+\noindent\textbf{判断}\quad
+1. $\times$（$\diag(1,-1)$ 反例）。\quad
+2. $\checkmark$。\quad
+3. $\times$（$-I$ 反例；需 $\det Q=1$）。\quad
+4. $\checkmark$。
+
+\noindent\textbf{解答 1}\quad 系数行满足 $r_3=r_1+r_2$，故 $\rank A=2$。$\lambda=2$ 时增广秩也为 $2$，无穷多解；$\lambda\neq2$ 时增广秩 $3$，无解；任何 $\lambda$ 都不唯一。$\lambda=2$ 时解得
+\[
+x=(0,1,0)^{\mathsf T}+k\,(1,-2,1)^{\mathsf T}.
+\]
+
+\noindent\textbf{解答 2}\quad 特征值 $2,5,1$（$\tr A=7$，$\det A=10$ 验算通过），特征向量 $e_1$、$(0,1,1)^{\mathsf T}$、$(0,1,-1)^{\mathsf T}$，单位化后
+\[
+P=\begin{pmatrix}1&0&0\\0&\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\0&\frac{1}{\sqrt2}&-\frac{1}{\sqrt2}\end{pmatrix},
+\qquad P^{\mathsf T}AP=\diag(2,5,1),
+\]
+$|A-3I|=(2-3)(5-3)(1-3)=4$。
+
+\noindent\textbf{解答 3}\quad 法方程：
+\[
+\frac25=a\langle x,x\rangle+b\langle x^2,x\rangle=\frac23a,\qquad
+\frac23=a\langle x,x^2\rangle+b\langle x^2,x^2\rangle=\frac25b,
+\]
+（$\langle x^3,x\rangle=\frac25$，$\langle x^3,x^2\rangle=\frac23$，交叉项为零），解得最佳逼近元 $k(x)=\dfrac35x+\dfrac53x^2$。
+
+\noindent\textbf{解答 4}\quad $A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&3\end{pmatrix}$，特征值 $3,3,1$（迹 $7$、行列式 $9$ 验算通过），特征向量 $(1,1,0)^{\mathsf T}$、$(0,0,1)^{\mathsf T}$（$\lambda=3$）、$(1,-1,0)^{\mathsf T}$（$\lambda=1$），单位化：
+\[
+P=\begin{pmatrix}\frac{1}{\sqrt2}&0&\frac{1}{\sqrt2}\\[2pt]\frac{1}{\sqrt2}&0&-\frac{1}{\sqrt2}\\[2pt]0&1&0\end{pmatrix},
+\qquad g=3y_1^2+3y_2^2+y_3^2 .
+\]
+$Q=1$：三个正号，\textbf{椭球面}。
+
+\appendix
+
+\chapter{两份源文档对照表}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}}
+\toprule
+本讲义章节 & 《期中期末合集》代表真题 & 《习题讲义》对应内容 \\
+\midrule
+第 2 章 行列式 & 2017-2018 填空 $\tr A^{*}=11$；2019-2020（二）$n!$ 行列式 & 行列式性质、爪形与三对角例题 \\
+第 3 章 矩阵 & 2021-2022 $f(A)$ 行列式；2018-2019 高次幂 & 求逆四套路、高次幂题型 \\
+第 4 章 秩 & 2018-2019 幂等阵可对角化 & 秩不等式体系、Sylvester \\
+第 5 章 方程组 & 2019-2020（二）大题三（解结构拼装） & 解结构、含参讨论 \\
+第 6 章 线性空间与基变换 & 2024-2025 大题三；2023-2024 大题五；2019-2020（二）大题五 & 线性变换矩阵、矩阵空间内积 \\
+第 7 章 特征值 & 2017-2018（二）$A^2+3A+2I=O$；2018-2019 全 1 阵；2021-2022 上三角化 & 特征值性质与反例 \\
+第 8 章 欧氏空间 & 2021-2022、2023-2024 最佳逼近；2019-2020（一）镜面阵 & Gram 阵、Schmidt、正交变换 \\
+第 9 章 二次型 & 2023-2024（二）大题三（$a=8,b=2$）；2019-2020（二）大题六；2018-2019 含参曲面 & 正交变换法、二次曲面 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+《期中期末合集》收录 2015--2025 共 20 套真题及参考解答，是题型频率与真题数值的来源；《习题讲义》按教材章节组织例题与注记，提供方法体系与延伸结论（部分题目注明来源于课本第四章、第五章习题及知乎文章）。
+
+\chapter{考前一夜必背清单}
+
+\begin{itemize}
+  \item 七性质、展开定理、爪形公式、三对角递推、范德蒙德；
+  \item $A^{*}=|A|A^{-1}$，$\rank A^{*}$ 三段表，$|I+A|=1+\tr A$（秩 1）；
+  \item Sylvester 不等式及 $AB=O$ 的两条推论；
+  \item 求逆``凑因子''：$f(A)=O\Rightarrow$ 移项同除数量阵；
+  \item 高次幂五题型：秩 1、二项式、初等阵、归纳、约当；
+  \item 解结构：系数和为 0 组合是齐次解；通解 $=$ 特解 $+$ 基础解系；
+  \item 三个矩阵关系：$\mathcal A(\alpha)=(\alpha)A$、$\beta=\alpha T$、$T^{-1}AT$；像 $=$ 基 $\times$ 矩阵；
+  \item 迹 $=$ 特征值和、行列式 $=$ 特征值积；$|f(A)|=\prod f(\lambda_i)$；
+  \item 幂等、对合、全 1 阵、镜面阵的特征值表；
+  \item 实对称四大性质；同时正交对角化证明骨架；
+  \item Schmidt 公式与积分内积速查值；
+  \item 投影公式与最小二乘法方程 $A^{\mathsf T}Ax=A^{\mathsf T}b$；
+  \item 正定五等价与顺序主子式流程；$\det A\le(\tr A/n)^n$；
+  \item 正交变换化二次型五步（对称化 $\ra$ 特征值 $\ra$ 特征向量 $\ra$ Schmidt $\ra$ 单位化排 $P$）；
+  \item 曲面判型口诀：右端 $1$ 数正号（3 椭球、2 单叶、1 双叶），右端 $0$ 锥面；
+  \item 奇数阶 $\det=1$ 正交阵必有 $\lambda=1$，转轴 $=$ 特征向量，$\cos\theta=\frac{\tr Q-1}{2}$。
+\end{itemize}
+
+\end{document}
